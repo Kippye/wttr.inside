@@ -1,0 +1,9 @@
+data/
+locations/
+log/
+.idea/
+.vscode/
+*.swp
+*.mmdb
+*.dat
+*.env

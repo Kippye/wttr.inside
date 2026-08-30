@@ -1,0 +1,3 @@
+[submodule "wttr.in"]
+	path = wttr.in
+	url = https://github.com/chubin/wttr.in

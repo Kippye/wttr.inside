@@ -1,0 +1,51 @@
+cache:
+  # Cache for final rendered responses (HTML, JSON, PNG, text, etc.)
+  responses:
+    type: lru
+    size: 50000 # your previous LRU size
+    ttl: 10m # short TTL for rendered output
+    enabled: true
+
+  # Cache for raw weather data from upstream APIs (WWO, etc.)
+  weather:
+    type: disk
+    dir: /app/cache/wttr.in/weather
+    ttl: 30m
+    max_size_mb: 1024 # 1 GB soft limit
+    cleanup_interval: 15m
+    enabled: true
+
+ip:
+  ipCacheDb: /app/cache/geoip.db
+  ipCacheType: db
+  # geoip2: /app/data/GeoLite2-City.mmdb
+
+geo:
+  locationCacheType: files
+  locationCache: /app/cache/locations
+  locationCacheDb: /app/cache/geoloc.db # Opened but unused
+
+weather:
+  wwo:
+    baseUrl: http://api.worldweatheronline.com/premium/v1/weather.ashx?key={key}&q={lat},{lon}&format=json&num_of_days=1&mca=no&extra=isDayTime,localObsTime
+    key: '${WWO_KEY}'
+
+logging:
+  accessLog: /app/log/access.log
+  errorsLog: /app/log/errors.log
+  interval: 300
+
+# ?
+renderer:
+  subprocess: []
+
+# ? Not sure what these do - just added to avoid segfault
+uplink:
+  timeout: 10
+  prefetchInterval: 300
+
+server:
+  portHttp: 8002
+  # portHttps: 8443
+  # tlsCertFile: /wttr.in/etc/fullchain.pem
+  # tlsKeyFile: /wttr.in/etc/privkey.pem
