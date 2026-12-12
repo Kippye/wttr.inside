@@ -13,5 +13,8 @@ services:
     volumes:
       - ./config.yaml:/app/config.yaml:ro
       - ./locations:/app/cache/locations:ro
-      - ./log:/app/log
+      - wttr_logs:/app/log
+
+volumes:
+  wttr_logs:
     
